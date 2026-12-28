@@ -33,6 +33,14 @@ export function CarDiagram({
   const tractionPct = readout?.tractionPercent ?? 50;
   const dashOffset = 119.38 * (1 - rotationPct / 100);
 
+  const cInk = 'rgb(var(--color-on-surface))';
+  const cCard = 'rgb(var(--color-surface-card))';
+  const cSubtle = 'rgb(var(--color-surface-subtle))';
+  const cOutline = 'rgb(var(--color-outline))';
+  const cOutlineStrong = 'rgb(var(--color-outline-strong))';
+  const cCoral = 'rgb(var(--color-coral))';
+  const cCoralSoft = 'rgb(var(--color-coral-soft))';
+
   return (
     <aside className="liquid-glass rounded-card-lg p-7 flex flex-col justify-between gap-6 h-full">
       <header className="flex items-center justify-between gap-3">
@@ -47,29 +55,27 @@ export function CarDiagram({
         </span>
       </header>
 
-      {/* Diagrama top-view limpo em SVG com callouts clicáveis */}
+      {/* Diagrama top-view limpo em SVG com cores adaptáveis ao tema */}
       <div className="relative flex items-center justify-center py-5 liquid-glass-nested rounded-tile">
         <svg
           viewBox="0 0 280 420"
           className="w-60 h-auto"
           aria-label={`Diagrama visto de cima de ${carName}`}
         >
-          {/* Halo traseiro sutil */}
           <circle
             cx="140"
             cy="312"
             r="84"
-            fill="#FFEDE9"
+            fill={cCoralSoft}
             opacity={rearHighlighted ? 0.78 : 0.45}
           />
 
-          {/* Eixos e linha central */}
           <line
             x1="48"
             y1="108"
             x2="232"
             y2="108"
-            stroke={frontHighlighted ? '#FF5A3C' : '#B8CAD9'}
+            stroke={frontHighlighted ? cCoral : cOutlineStrong}
             strokeWidth={frontHighlighted ? 1.75 : 1.5}
             strokeDasharray="4 4"
           />
@@ -78,11 +84,11 @@ export function CarDiagram({
             y1="312"
             x2="232"
             y2="312"
-            stroke={rearHighlighted ? '#FF5A3C' : '#B8CAD9'}
+            stroke={rearHighlighted ? cCoral : cOutlineStrong}
             strokeWidth={rearHighlighted ? 1.85 : 1.5}
             strokeDasharray="4 4"
           />
-          <line x1="140" y1="34" x2="140" y2="386" stroke="#DCE7F0" strokeWidth="1" />
+          <line x1="140" y1="34" x2="140" y2="386" stroke={cOutline} strokeWidth="1" />
 
           {/* Rodas dianteiras -> Alinhamento */}
           <g
@@ -101,8 +107,8 @@ export function CarDiagram({
               width="24"
               height="60"
               rx="8"
-              fill={frontHighlighted ? '#FFEDE9' : '#FFFFFF'}
-              stroke={frontHighlighted ? '#FF5A3C' : '#141414'}
+              fill={frontHighlighted ? cCoralSoft : cCard}
+              stroke={frontHighlighted ? cCoral : cInk}
               strokeWidth="2"
               transform="rotate(-5 56 108)"
             />
@@ -112,8 +118,8 @@ export function CarDiagram({
               width="24"
               height="60"
               rx="8"
-              fill={frontHighlighted ? '#FFEDE9' : '#FFFFFF'}
-              stroke={frontHighlighted ? '#FF5A3C' : '#141414'}
+              fill={frontHighlighted ? cCoralSoft : cCard}
+              stroke={frontHighlighted ? cCoral : cInk}
               strokeWidth="2"
               transform="rotate(-5 224 108)"
             />
@@ -136,8 +142,8 @@ export function CarDiagram({
               width="26"
               height="64"
               rx="8"
-              fill={rearHighlighted ? '#FFEDE9' : '#FFFFFF'}
-              stroke={rearHighlighted ? '#FF5A3C' : '#141414'}
+              fill={rearHighlighted ? cCoralSoft : cCard}
+              stroke={rearHighlighted ? cCoral : cInk}
               strokeWidth="2.2"
             />
             <rect
@@ -146,8 +152,8 @@ export function CarDiagram({
               width="26"
               height="64"
               rx="8"
-              fill={rearHighlighted ? '#FFEDE9' : '#FFFFFF'}
-              stroke={rearHighlighted ? '#FF5A3C' : '#141414'}
+              fill={rearHighlighted ? cCoralSoft : cCard}
+              stroke={rearHighlighted ? cCoral : cInk}
               strokeWidth="2.2"
             />
           </g>
@@ -155,14 +161,14 @@ export function CarDiagram({
           {/* Silhueta do chassi */}
           <path
             d="M 88 54 C 88 38, 192 38, 192 54 L 200 130 L 200 296 L 194 366 C 194 380, 86 380, 86 366 L 80 296 L 80 130 Z"
-            fill="#FFFFFF"
-            stroke="#141414"
+            fill={cCard}
+            stroke={cInk}
             strokeWidth="1.75"
           />
           <path
             d="M 96 76 L 184 76 M 102 132 L 178 132 L 170 184 L 110 184 Z"
             fill="none"
-            stroke="#B8CAD9"
+            stroke={cOutlineStrong}
             strokeWidth="1.25"
           />
           <rect
@@ -171,13 +177,13 @@ export function CarDiagram({
             width="72"
             height="96"
             rx="14"
-            fill="#F0F5F9"
-            stroke="#B8CAD9"
+            fill={cSubtle}
+            stroke={cOutlineStrong}
             strokeWidth="1.25"
           />
           <path
             d="M 92 346 L 188 346"
-            stroke="#141414"
+            stroke={cInk}
             strokeWidth="1.5"
             strokeLinecap="round"
           />
@@ -194,8 +200,8 @@ export function CarDiagram({
               cx="140"
               cy="82"
               r="7"
-              fill={activeGroup === 'motor_turbo' ? '#FF5A3C' : '#FFFFFF'}
-              stroke="#141414"
+              fill={activeGroup === 'motor_turbo' ? cCoral : cCard}
+              stroke={cInk}
               strokeWidth="1.8"
             />
           </g>
@@ -212,8 +218,8 @@ export function CarDiagram({
               cx="140"
               cy="112"
               r="6"
-              fill={suspensionHighlighted ? '#FFEDE9' : '#FFFFFF'}
-              stroke={suspensionHighlighted ? '#FF5A3C' : '#141414'}
+              fill={suspensionHighlighted ? cCoralSoft : cCard}
+              stroke={suspensionHighlighted ? cCoral : cInk}
               strokeWidth="2"
             />
           </g>
@@ -230,17 +236,16 @@ export function CarDiagram({
               cx="140"
               cy="312"
               r="7"
-              fill={activeGroup === 'diferencial' ? '#FF5A3C' : '#FFFFFF'}
-              stroke="#FF5A3C"
+              fill={activeGroup === 'diferencial' ? cCoral : cCard}
+              stroke={cCoral}
               strokeWidth="2"
             />
           </g>
 
-          {/* Pontos das 4 rodas */}
-          <circle cx="56" cy="108" r="4.5" fill={frontHighlighted ? '#FF5A3C' : '#141414'} />
-          <circle cx="224" cy="108" r="4.5" fill={frontHighlighted ? '#FF5A3C' : '#141414'} />
-          <circle cx="55" cy="312" r="5" fill="#FF5A3C" />
-          <circle cx="225" cy="312" r="5" fill="#FF5A3C" />
+          <circle cx="56" cy="108" r="4.5" fill={frontHighlighted ? cCoral : cInk} />
+          <circle cx="224" cy="108" r="4.5" fill={frontHighlighted ? cCoral : cInk} />
+          <circle cx="55" cy="312" r="5" fill={cCoral} />
+          <circle cx="225" cy="312" r="5" fill={cCoral} />
         </svg>
       </div>
 
@@ -251,8 +256,8 @@ export function CarDiagram({
           onClick={() => onSelectGroup('alinhamento')}
           className={`p-3.5 rounded-tile text-left flex flex-col gap-0.5 transition-colors duration-state-change ${
             activeGroup === 'alinhamento'
-              ? 'bg-coral-soft/90 border border-white/80'
-              : 'liquid-glass-nested hover:bg-white/75'
+              ? 'bg-coral-soft/90 border border-coral-mid/70'
+              : 'liquid-glass-nested hover:bg-surface-subtle/75'
           }`}
         >
           <span className="text-label-sm text-on-surface-muted">Camber diant.</span>
@@ -266,8 +271,8 @@ export function CarDiagram({
           onClick={() => onSelectGroup('pneus')}
           className={`p-3.5 rounded-tile text-left flex flex-col gap-0.5 transition-colors duration-state-change ${
             activeGroup === 'pneus' || modifiedGroups.has('pneus')
-              ? 'bg-coral-soft/85 border border-white/80'
-              : 'liquid-glass-nested hover:bg-white/75'
+              ? 'bg-coral-soft/85 border border-coral-mid/70'
+              : 'liquid-glass-nested hover:bg-surface-subtle/75'
           }`}
         >
           <span className="text-label-sm text-on-coral-soft">Pressão tras.</span>
@@ -281,8 +286,8 @@ export function CarDiagram({
           onClick={() => onSelectGroup('suspensao')}
           className={`p-3.5 rounded-tile text-left flex flex-col gap-0.5 transition-colors duration-state-change ${
             activeGroup === 'suspensao'
-              ? 'bg-coral-soft/90 border border-white/80'
-              : 'liquid-glass-nested hover:bg-white/75'
+              ? 'bg-coral-soft/90 border border-coral-mid/70'
+              : 'liquid-glass-nested hover:bg-surface-subtle/75'
           }`}
         >
           <span className="text-label-sm text-on-surface-muted">ARB diant.</span>
@@ -296,8 +301,8 @@ export function CarDiagram({
           onClick={() => onSelectGroup('relacao')}
           className={`p-3.5 rounded-tile text-left flex flex-col gap-0.5 transition-colors duration-state-change ${
             activeGroup === 'relacao'
-              ? 'bg-coral-soft/90 border border-white/80'
-              : 'liquid-glass-nested hover:bg-white/75'
+              ? 'bg-coral-soft/90 border border-coral-mid/70'
+              : 'liquid-glass-nested hover:bg-surface-subtle/75'
           }`}
         >
           <span className="text-label-sm text-on-surface-muted">Relação final</span>
@@ -312,13 +317,13 @@ export function CarDiagram({
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-12 h-12 relative flex items-center justify-center shrink-0">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="19" fill="none" stroke="#DCE7F0" strokeWidth="5" />
+              <circle cx="24" cy="24" r="19" fill="none" stroke={cOutline} strokeWidth="5" />
               <circle
                 cx="24"
                 cy="24"
                 r="19"
                 fill="none"
-                stroke="#FF5A3C"
+                stroke={cCoral}
                 strokeWidth="5"
                 strokeLinecap="round"
                 strokeDasharray="119.38"

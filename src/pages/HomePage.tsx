@@ -292,11 +292,11 @@ export function HomePage({
                   className="w-full h-full overflow-visible"
                   aria-label="Curva de potência do carro"
                 >
-                  <path d={curve.areaPath} fill="#FFEDE9" opacity="0.78" />
+                  <path d={curve.areaPath} fill="rgb(var(--color-coral-soft))" opacity="0.78" />
                   <path
                     d={curve.linePath}
                     fill="none"
-                    stroke="#FF5A3C"
+                    stroke="rgb(var(--color-coral))"
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -306,8 +306,8 @@ export function HomePage({
                       cx={curve.peakPoint.x}
                       cy={curve.peakPoint.y}
                       r="5"
-                      fill="#FF5A3C"
-                      stroke="#FFFFFF"
+                      fill="rgb(var(--color-coral))"
+                      stroke="rgb(var(--color-surface-card))"
                       strokeWidth="2.5"
                     />
                   )}
@@ -402,19 +402,19 @@ export function HomePage({
           <div className="flex items-center justify-center py-1">
             <div className="relative w-40 h-40 flex items-center justify-center">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="48" fill="none" stroke="#E2ECF4" strokeWidth="11" />
+                <circle cx="60" cy="60" r="48" fill="none" stroke="rgb(var(--color-outline))" strokeWidth="11" />
                 <circle
                   cx="60"
                   cy="60"
                   r="48"
                   fill="none"
-                  stroke="#FF5A3C"
+                  stroke="rgb(var(--color-coral))"
                   strokeWidth="11"
                   strokeLinecap="round"
                   strokeDasharray="301.59"
                   strokeDashoffset={ringOffset}
                 />
-                <circle cx="60" cy="60" r="34" fill="none" stroke="#FFEDE9" strokeWidth="5" />
+                <circle cx="60" cy="60" r="34" fill="none" stroke="rgb(var(--color-coral-soft))" strokeWidth="5" />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
                 <span className="font-display text-display-lg text-on-surface tabular-nums leading-none">
@@ -478,8 +478,8 @@ export function HomePage({
                     onClick={() => onOpenSetupInEditor(entry)}
                     className={`w-full flex items-center justify-between gap-4 px-4 py-3 rounded-tile text-left transition-colors duration-state-change ${
                       isActive
-                        ? 'bg-coral-soft/75 border border-white/75 hover:bg-coral-soft/90'
-                        : 'liquid-glass-nested hover:bg-white/80'
+                        ? 'bg-coral-soft/75 border border-coral-mid/70 hover:bg-coral-soft/90'
+                        : 'liquid-glass-nested hover:bg-surface-subtle/75'
                     }`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
@@ -500,7 +500,7 @@ export function HomePage({
 
                     <div className="flex items-center gap-2 shrink-0">
                       {isActive ? (
-                        <span className="px-3 py-1 rounded-full bg-white/90 text-on-surface font-label text-label-sm">
+                        <span className="px-3 py-1 rounded-full bg-surface-card/90 text-on-surface font-label text-label-sm">
                           Ativo
                         </span>
                       ) : (
@@ -521,7 +521,7 @@ export function HomePage({
           <button
             type="button"
             onClick={onGoToEditor}
-            className="liquid-glass text-on-surface-card rounded-card-lg p-5 hover:bg-white/85 transition-all duration-state-change flex items-center justify-between gap-4 text-left"
+            className="liquid-glass text-on-surface-card rounded-card-lg p-5 hover:bg-surface-subtle/60 transition-all duration-state-change flex items-center justify-between gap-4 text-left"
           >
             <div className="flex items-center gap-4 min-w-0">
               <div className="w-11 h-11 rounded-full bg-coral-soft text-on-coral-soft flex items-center justify-center shrink-0">
@@ -543,7 +543,7 @@ export function HomePage({
           <button
             type="button"
             onClick={onGoToComparator}
-            className="liquid-glass text-on-surface-card rounded-card-lg p-5 hover:bg-white/85 transition-all duration-state-change flex items-center justify-between gap-4 text-left"
+            className="liquid-glass text-on-surface-card rounded-card-lg p-5 hover:bg-surface-subtle/60 transition-all duration-state-change flex items-center justify-between gap-4 text-left"
           >
             <div className="flex items-center gap-4 min-w-0">
               <div className="w-11 h-11 rounded-full bg-surface-subtle text-on-surface flex items-center justify-center shrink-0">
@@ -566,7 +566,7 @@ export function HomePage({
           <button
             type="button"
             onClick={onGoToSettings}
-            className="liquid-glass text-on-surface-card rounded-card-lg p-5 hover:bg-white/85 transition-all duration-state-change flex items-center justify-between gap-4 text-left"
+            className="liquid-glass text-on-surface-card rounded-card-lg p-5 hover:bg-surface-subtle/60 transition-all duration-state-change flex items-center justify-between gap-4 text-left"
           >
             <div className="flex items-center gap-4 min-w-0">
               <div className="w-11 h-11 rounded-full bg-ink text-on-ink flex items-center justify-center shrink-0">

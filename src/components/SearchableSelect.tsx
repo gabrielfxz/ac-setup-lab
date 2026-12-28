@@ -85,7 +85,7 @@ export function SearchableSelect({
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className={`flex items-center gap-3 liquid-glass-pill rounded-full pl-4 pr-3.5 py-2.5 text-left hover:bg-white/85 transition-colors duration-state-change max-w-[340px] ${pillClassName}`}
+        className={`flex items-center gap-3 liquid-glass-pill rounded-full pl-4 pr-3.5 py-2.5 text-left hover:bg-surface-subtle/75 transition-colors duration-state-change max-w-[340px] ${pillClassName}`}
       >
         {icon && <span className="shrink-0">{icon}</span>}
         <div className="flex flex-col min-w-0">
@@ -105,7 +105,7 @@ export function SearchableSelect({
         <div
           role="listbox"
           aria-label={label}
-          className="absolute left-0 mt-2 w-[360px] max-w-[90vw] z-50 rounded-card bg-white/95 backdrop-blur-2xl border border-white shadow-[0_24px_56px_-12px_rgba(24,48,72,0.18)] p-3 flex flex-col gap-2"
+          className="absolute left-0 mt-2 w-[360px] max-w-[90vw] z-50 rounded-card bg-popover/95 backdrop-blur-2xl border border-outline shadow-[0_24px_56px_-12px_rgba(0,0,0,0.22)] p-3 flex flex-col gap-2"
         >
           <div className="relative flex items-center">
             <SearchIcon className="w-4 h-4 text-on-surface-muted absolute left-3.5 pointer-events-none" />
@@ -151,7 +151,7 @@ export function SearchableSelect({
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       {opt.badge && (
-                        <span className="px-2 py-0.5 rounded-full bg-white/85 text-on-surface-muted text-[11px] font-label">
+                        <span className="px-2 py-0.5 rounded-full bg-surface-subtle text-on-surface-muted text-[11px] font-label">
                           {opt.badge}
                         </span>
                       )}

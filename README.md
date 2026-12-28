@@ -36,7 +36,7 @@ O app lê diretamente os arquivos instalados do simulador e os setups salvos do 
 
 ## Telas da aplicação
 
-A interface utiliza tema claro **Liquid Glass** (fundo branco gelo `#F7FAFC`, halos suaves de azul gelo e coral, cards translúcidos, acento coral `#FF5A3C` / `#D43C20`, pills pretos `#141414`, tipografia Inter + Spline Sans Mono e ícones SVG inline sem emojis):
+A interface utiliza o sistema visual **Liquid Glass** com suporte a **Modo Claro** (`#F7FAFC`) e **Modo Escuro** (`#121212`) alternáveis pelo botão no cabeçalho (mantendo cards translúcidos, acento coral `#FF5A3C` / `#D43C20`, tipografia Inter + Spline Sans Mono e ícones SVG inline sem emojis):
 
 1. **Setup Inicial (primeira abertura):** assistente dedicado onde o usuário escolhe em qual pasta do seu PC estão a instalação do Assetto Corsa *(obrigatória)*, os setups salvos *(obrigatória)* e a telemetria Telemetrick *(opcional)*, usando o seletor nativo de pastas do Windows, digitação manual ou o botão **Detectar neste PC** (que lê as bibliotecas do Steam via `libraryfolders.vdf` e a pasta Documentos do usuário atual, sem supor caminhos fixos).
 2. **Início:** seletores pesquisáveis de carro, pista e layout; resumo do carro com curva de potência real do `ui_car.json`; contagem de setups salvos e limites encontrados; indicador visual de equilíbrio; lista de setups recentes e atalhos rápidos.

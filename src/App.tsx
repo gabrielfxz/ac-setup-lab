@@ -21,6 +21,12 @@ import { OnboardingPage } from './pages/OnboardingPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { loadAppConfig, saveAppConfig } from './services/settingsStore';
 import { isTauriRuntime, storageAdapter } from './services/storageAdapter';
+import {
+  applyThemeToDocument,
+  loadTheme,
+  saveTheme,
+} from './services/themeStore';
+import type { ThemeMode } from './services/themeStore';
 
 const EMPTY_SCHEMA: CarSetupSchema = {
   hasOpenData: false,
@@ -35,10 +41,23 @@ const PREFERRED_DEFAULT_TRACKS = ['drift'];
 
 export function App() {
   const initialConfig = useMemo(() => loadAppConfig(), []);
+  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [isConfigured, setIsConfigured] = useState<boolean>(initialConfig.isConfigured);
   const [route, setRoute] = useState<AppRoute>('home');
   const [paths, setPaths] = useState<AppPaths>(initialConfig.paths);
   const [pathValidation, setPathValidation] = useState<PathValidation | null>(null);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      saveTheme(next);
+      return next;
+    });
+  }, []);
 
   const [cars, setCars] = useState<CarSummary[]>([]);
   const [tracks, setTracks] = useState<TrackSummary[]>([]);
@@ -349,6 +368,8 @@ export function App() {
     return (
       <OnboardingPage
         initialPaths={paths}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onCompleteSetup={handleCompleteOnboarding}
       />
     );
@@ -358,7 +379,8 @@ export function App() {
     <AppShell
       activeRoute={route}
       onNavigate={setRoute}
-      pathValidation={pathValidation}
+      theme={theme}
+      onToggleTheme={handleToggleTheme}
       unsavedCount={unsavedCount}
     >
       {errorMessage && (

@@ -106,7 +106,7 @@ export function SettingsPage({
         <button
           type="button"
           onClick={onReopenOnboarding}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-white/85 transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-surface-subtle/75 transition-colors"
         >
           <RefreshIcon className="w-4 h-4" />
           <span>Abrir assistente inicial</span>

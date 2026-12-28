@@ -153,20 +153,20 @@ Todos os comandos estão registrados em `src-tauri/src/lib.rs` e implementados e
 
 ---
 
-## 7. Sistema visual (Liquid Glass v2)
+## 7. Sistema visual (Liquid Glass — Modo Claro e Modo Escuro)
 
-A interface adota tema exclusivamente claro (sem tema escuro e sem emojis), implementado via tokens em `tailwind.config.ts` e utilitários em `src/index.css`:
+A interface suporta **Modo Claro** (`#F7FAFC`) e **Modo Escuro** (`#121212`) com alternância imediata pelo cabeçalho (persistida em `src/services/themeStore.ts` via classe `.dark` no `<html>` e variáveis CSS RGB em `src/index.css` / `tailwind.config.ts`), sem emojis e usando ícones SVG inline:
 
-| Token / Classe | Valor | Uso |
-| --- | --- | --- |
-| `surface` | `#F7FAFC` | Fundo branco gelo sob halos radiais sutis de azul gelo (`#BFE3F2`) e coral (`#FF5A3C`). |
-| `.liquid-glass` | Gradiente branco `72% -> 56%`, `blur(22px) saturate(165%)`, borda branca + highlight superior `inset` | Cards principais (`rounded-card-lg` = `32px`). |
-| `.liquid-glass-pill` | Vidro translúcido `blur(18px)` | Navegação superior, seletores pesquisáveis e chips (`rounded-full`). |
-| `.liquid-glass-coral` | Vidro com tint coral suave (`#FFEDE9`) | Card de efeito combinado no Comparador A/B. |
-| `primary` / `coral` | `#D43C20` / `#FF5A3C` | Botões primários acessíveis, gráficos, sliders e badges de alteração. |
-| `ink` | `#141414` | Texto principal de alto contraste e botões pill secundários/confirmação. |
-| Tipografia | `Inter` (light nos números grandes com `tabular-nums`) + `Spline Sans Mono` | Leituras numéricas, deltas e nomes de arquivo. |
-| Ícones | SVG inline (`stroke-width` `1.5`–`1.75`, `round`) em `src/components/Icons.tsx` | Zero fontes de ícones externas e zero emojis. |
+| Token / Classe | Modo Claro | Modo Escuro | Uso |
+| --- | --- | --- | --- |
+| `surface` | `#F7FAFC` | `#121212` | Fundo principal da janela sob halos radiais sutis. |
+| `.liquid-glass` | Gradiente branco `72% -> 56%`, `blur(22px)` | Gradiente escuro `rgba(34,35,39,0.82) -> rgba(24,25,28,0.72)`, `blur(22px)` | Cards principais (`rounded-card-lg` = `32px`). |
+| `.liquid-glass-pill` | Vidro claro `blur(18px)` | Vidro escuro `rgba(36,37,42,0.85)`, `blur(18px)` | Navegação superior, seletores pesquisáveis, toggle de tema e chips. |
+| `.liquid-glass-coral` | Tint coral suave (`#FFEDE9`) | Tint coral escuro (`rgba(72,31,24,0.82)`) | Card de efeito combinado no Comparador A/B. |
+| `primary` / `coral` | `#D43C20` / `#FF5A3C` | `#EB4C2E` / `#FF5A3C` | Botões primários acessíveis, gráficos, sliders e destaques. |
+| `ink` / `on-ink` | `#141414` / `#FFFFFF` | `#F3F5F7` / `#121212` | Botão ativo da navegação e ações secundárias pill de alto contraste. |
+| Tipografia | `Inter` (`tabular-nums`) + `Spline Sans Mono` | `Inter` (`tabular-nums`) + `Spline Sans Mono` | Leituras numéricas, deltas e nomes de arquivo. |
+| Ícones | SVG inline (`stroke-width` `1.5`–`1.75`) em `src/components/Icons.tsx` | Mesmo conjunto SVG inline | Zero icon fonts e zero emojis. |
 
 ---
 

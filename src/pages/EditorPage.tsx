@@ -274,7 +274,7 @@ export function EditorPage({
               <div
                 role="menu"
                 aria-label="Opções de salvamento"
-                className="absolute right-0 mt-2 w-72 z-40 rounded-card bg-white/95 backdrop-blur-2xl border border-white shadow-[0_24px_56px_-12px_rgba(24,48,72,0.18)] p-2 flex flex-col gap-1"
+                className="absolute right-0 mt-2 w-72 z-40 rounded-card bg-popover/95 backdrop-blur-2xl border border-outline shadow-[0_24px_56px_-12px_rgba(0,0,0,0.22)] p-2 flex flex-col gap-1"
               >
                 <button
                   type="button"
@@ -373,7 +373,7 @@ export function EditorPage({
                       ? 'bg-ink text-on-ink'
                       : isGroupModified
                         ? 'bg-coral-soft text-on-coral-soft border border-coral-mid/70'
-                        : 'liquid-glass-pill text-on-surface hover:bg-white/85'
+                        : 'liquid-glass-pill text-on-surface hover:bg-surface-subtle/75'
                   }`}
                 >
                   <GroupIcon group={group.id} className="w-3.5 h-3.5" />
@@ -386,7 +386,7 @@ export function EditorPage({
 
           {/* Grid principal do Editor: Diagrama à esquerda + Grupos à direita */}
           <section className="grid grid-cols-12 gap-6 items-start">
-            <div className="col-span-12 lg:col-span-4 lg:sticky lg:top-6">
+            <div className="col-span-12 lg:col-span-4 2xl:col-span-3 lg:sticky lg:top-6">
               <CarDiagram
                 carName={selectedCar.name}
                 readout={liveReadout}
@@ -396,10 +396,10 @@ export function EditorPage({
               />
             </div>
 
-            <div className="col-span-12 lg:col-span-8 grid grid-cols-1 xl:grid-cols-2 gap-5">
+            <div className="col-span-12 lg:col-span-8 2xl:col-span-9 grid grid-cols-1 xl:grid-cols-2 gap-5">
               {groupedParameters.map((group) => {
                 const groupHasChanges = modifiedGroups.has(group.id);
-                const isWideGroup = group.items.length >= 6;
+                const isWideGroup = group.items.length >= 4;
                 return (
                   <article
                     key={group.id}
@@ -445,7 +445,7 @@ export function EditorPage({
                     <div
                       className={
                         isWideGroup
-                          ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5'
+                          ? 'grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3.5'
                           : 'flex flex-col gap-3.5'
                       }
                     >

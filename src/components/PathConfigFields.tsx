@@ -84,7 +84,7 @@ export function PathConfigFields({
             value={paths.gamePath}
             onChange={(e) => onChange({ ...paths, gamePath: e.target.value })}
             placeholder="Ex.: ...\SteamLibrary\steamapps\common\assettocorsa"
-            className="flex-1 min-w-0 px-4 py-3 rounded-full bg-white/90 border border-outline font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted/60 focus:outline-none focus:border-coral"
+            className="flex-1 min-w-0 px-4 py-3 rounded-full bg-control/90 border border-outline font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted/60 focus:outline-none focus:border-coral"
           />
           <button
             type="button"
@@ -94,7 +94,7 @@ export function PathConfigFields({
                 'Selecione a pasta de instalação do Assetto Corsa',
               )
             }
-            className="px-5 py-3 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-white/90 transition-colors shrink-0"
+            className="px-5 py-3 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-surface-subtle/75 transition-colors shrink-0"
           >
             Procurar pasta...
           </button>
@@ -136,7 +136,7 @@ export function PathConfigFields({
             value={paths.setupsPath}
             onChange={(e) => onChange({ ...paths, setupsPath: e.target.value })}
             placeholder="Ex.: ...\Documents\Assetto Corsa\setups"
-            className="flex-1 min-w-0 px-4 py-3 rounded-full bg-white/90 border border-outline font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted/60 focus:outline-none focus:border-coral"
+            className="flex-1 min-w-0 px-4 py-3 rounded-full bg-control/90 border border-outline font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted/60 focus:outline-none focus:border-coral"
           />
           <button
             type="button"
@@ -146,7 +146,7 @@ export function PathConfigFields({
                 'Selecione a pasta de setups do Assetto Corsa',
               )
             }
-            className="px-5 py-3 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-white/90 transition-colors shrink-0"
+            className="px-5 py-3 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-surface-subtle/75 transition-colors shrink-0"
           >
             Procurar pasta...
           </button>
@@ -188,7 +188,7 @@ export function PathConfigFields({
             value={paths.telemetryPath}
             onChange={(e) => onChange({ ...paths, telemetryPath: e.target.value })}
             placeholder="Ex.: ...\Documents\Assetto Corsa\apps\telemetrick\exported"
-            className="flex-1 min-w-0 px-4 py-3 rounded-full bg-white/90 border border-outline font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted/60 focus:outline-none focus:border-coral"
+            className="flex-1 min-w-0 px-4 py-3 rounded-full bg-control/90 border border-outline font-mono text-mono-md text-on-surface placeholder:text-on-surface-muted/60 focus:outline-none focus:border-coral"
           />
           <button
             type="button"
@@ -198,7 +198,7 @@ export function PathConfigFields({
                 'Selecione a pasta de CSVs exportados do Telemetrick (opcional)',
               )
             }
-            className="px-5 py-3 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-white/90 transition-colors shrink-0"
+            className="px-5 py-3 rounded-full liquid-glass-pill font-label text-label-md text-on-surface hover:bg-surface-subtle/75 transition-colors shrink-0"
           >
             Procurar pasta...
           </button>

@@ -183,7 +183,7 @@ export function ParameterControl({
             aria-label={`Selecionar ${param.label}`}
             value={param.rawValue}
             onChange={(e) => onChange(Number(e.target.value))}
-            className="max-w-[200px] px-3 py-1.5 rounded-full bg-white/90 border border-outline font-mono text-label-md text-on-surface focus:outline-none focus:border-coral"
+            className="max-w-[200px] px-3 py-1.5 rounded-full bg-control/90 border border-outline font-mono text-label-md text-on-surface focus:outline-none focus:border-coral"
           >
             {param.options.map((opt) => (
               <option key={opt.index} value={opt.index}>
@@ -223,7 +223,7 @@ export function ParameterControl({
               max={displayMax}
               step={displayStep}
               onChange={(e) => handleNumericInput(e.target.value)}
-              className="w-24 px-3 py-1.5 rounded-full bg-white/90 border border-outline font-mono text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:border-coral"
+              className="w-24 px-3 py-1.5 rounded-full bg-control/90 border border-outline font-mono text-label-md text-on-surface text-right tabular-nums focus:outline-none focus:border-coral"
             />
             {param.unit && (
               <span className="text-label-sm text-on-surface-muted font-mono min-w-[28px]">

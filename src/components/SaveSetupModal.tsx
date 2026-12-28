@@ -115,9 +115,9 @@ export function SaveSetupModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="save-setup-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/25 backdrop-blur-sm p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-6"
     >
-      <div className="w-full max-w-xl liquid-glass rounded-card-lg p-7 bg-white/90 flex flex-col gap-5">
+      <div className="w-full max-w-xl liquid-glass rounded-card-lg p-7 bg-popover/95 flex flex-col gap-5">
         <header className="flex items-start justify-between gap-4">
           <div>
             <span className="text-label-md text-on-surface-muted">{carName}</span>
@@ -164,7 +164,7 @@ export function SaveSetupModal({
                     className={`p-3.5 rounded-tile text-left flex items-center gap-3 transition-colors duration-state-change ${
                       targetFolder === selectedTrackId
                         ? 'bg-coral-soft/90 border border-coral-mid text-on-coral-soft'
-                        : 'liquid-glass-nested text-on-surface hover:bg-white/80'
+                        : 'liquid-glass-nested text-on-surface hover:bg-surface-subtle/75'
                     }`}
                   >
                     <FolderIcon className="w-4 h-4 shrink-0" />
@@ -209,7 +209,7 @@ export function SaveSetupModal({
                   setConflictPath(null);
                 }}
                 placeholder="ex.: drift_pressao_22.ini"
-                className="w-full px-4 py-2.5 rounded-full bg-white/90 border border-outline font-mono text-mono-md text-on-surface focus:outline-none focus:border-coral"
+                className="w-full px-4 py-2.5 rounded-full bg-control/90 border border-outline font-mono text-mono-md text-on-surface focus:outline-none focus:border-coral"
               />
               <span className="text-label-sm text-on-surface-muted font-mono truncate">
                 Destino: setups\{carId}\{targetFolder}\{normalizedPreview}
@@ -228,7 +228,7 @@ export function SaveSetupModal({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Ex.: Pressão traseira 22 psi para soltar a entrada"
-            className="w-full px-4 py-2.5 rounded-full bg-white/90 border border-outline text-body-sm text-on-surface focus:outline-none focus:border-coral"
+            className="w-full px-4 py-2.5 rounded-full bg-control/90 border border-outline text-body-sm text-on-surface focus:outline-none focus:border-coral"
           />
         </label>
 
@@ -276,7 +276,7 @@ export function SaveSetupModal({
             type="button"
             onClick={onClose}
             disabled={isSaving}
-            className="px-6 py-3 rounded-full liquid-glass-pill font-label text-label-lg text-on-surface hover:bg-white/90 transition-colors"
+            className="px-6 py-3 rounded-full liquid-glass-pill font-label text-label-lg text-on-surface hover:bg-surface-subtle/75 transition-colors"
           >
             Cancelar
           </button>

@@ -2,22 +2,30 @@ import { useEffect, useState } from 'react';
 import {
   AlertIcon,
   ArrowRightIcon,
+  MoonIcon,
   SearchIcon,
   SteeringWheelIcon,
+  SunIcon,
 } from '../components/Icons';
 import { PathConfigFields } from '../components/PathConfigFields';
 import type { AppPaths, PathValidation } from '../domain/types';
 import { isTauriRuntime, storageAdapter } from '../services/storageAdapter';
+import type { ThemeMode } from '../services/themeStore';
 
 interface OnboardingPageProps {
   initialPaths: AppPaths;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   onCompleteSetup: (paths: AppPaths) => Promise<void>;
 }
 
 export function OnboardingPage({
   initialPaths,
+  theme,
+  onToggleTheme,
   onCompleteSetup,
 }: OnboardingPageProps) {
+  const isDark = theme === 'dark';
   const [draft, setDraft] = useState<AppPaths>(initialPaths);
   const [validation, setValidation] = useState<PathValidation | null>(null);
   const [isDetecting, setIsDetecting] = useState(false);
@@ -115,21 +123,27 @@ export function OnboardingPage({
       {/* Halos sutis do design v2 Liquid Glass */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-32 -left-24 w-[640px] h-[640px] rounded-full opacity-45 blur-3xl"
+          className={`absolute -top-32 -left-24 w-[640px] h-[640px] rounded-full blur-3xl ${
+            isDark ? 'opacity-15' : 'opacity-45'
+          }`}
           style={{
             background:
               'radial-gradient(circle, rgba(191,227,242,0.55) 0%, rgba(216,238,247,0.18) 55%, transparent 75%)',
           }}
         />
         <div
-          className="absolute top-16 right-[-100px] w-[560px] h-[560px] rounded-full opacity-35 blur-3xl"
+          className={`absolute top-16 right-[-100px] w-[560px] h-[560px] rounded-full blur-3xl ${
+            isDark ? 'opacity-20' : 'opacity-35'
+          }`}
           style={{
             background:
               'radial-gradient(circle, rgba(255,90,60,0.16) 0%, rgba(255,90,60,0.04) 55%, transparent 75%)',
           }}
         />
         <div
-          className="absolute bottom-[-120px] left-1/3 w-[680px] h-[520px] rounded-full opacity-45 blur-3xl"
+          className={`absolute bottom-[-120px] left-1/3 w-[680px] h-[520px] rounded-full blur-3xl ${
+            isDark ? 'opacity-10' : 'opacity-45'
+          }`}
           style={{
             background:
               'radial-gradient(circle, rgba(191,227,242,0.45) 0%, rgba(216,238,247,0.12) 60%, transparent 78%)',
@@ -152,9 +166,26 @@ export function OnboardingPage({
             </div>
           </div>
 
-          <span className="px-4 py-1.5 rounded-full liquid-glass-pill font-label text-label-md text-on-surface-muted">
-            Passo único · Pastas deste PC
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="px-4 py-1.5 rounded-full liquid-glass-pill font-label text-label-md text-on-surface-muted">
+              Passo único · Pastas deste PC
+            </span>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro'}
+              className="flex items-center gap-2 px-4 py-2 rounded-full liquid-glass-pill text-on-surface hover:bg-surface-subtle/75 transition-colors"
+            >
+              {isDark ? (
+                <SunIcon className="w-4 h-4 text-coral" />
+              ) : (
+                <MoonIcon className="w-4 h-4 text-on-surface" />
+              )}
+              <span className="font-label text-label-md">
+                {isDark ? 'Modo claro' : 'Modo escuro'}
+              </span>
+            </button>
+          </div>
         </header>
 
         {/* Título */}

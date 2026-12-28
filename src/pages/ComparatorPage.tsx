@@ -102,7 +102,7 @@ export function ComparatorPage({
             disabled={!setupAEntry || !setupBEntry}
             aria-label="Inverter Setup A e Setup B"
             title="Inverter Setup A e Setup B"
-            className="w-10 h-10 rounded-full liquid-glass-pill text-on-surface flex items-center justify-center hover:bg-white/85 transition-colors disabled:opacity-40"
+            className="w-10 h-10 rounded-full liquid-glass-pill text-on-surface flex items-center justify-center hover:bg-surface-subtle/75 transition-colors disabled:opacity-40"
           >
             <SwapIcon className="w-4 h-4" />
           </button>
@@ -255,7 +255,7 @@ export function ComparatorPage({
           {/* Direita: Card Coral Liquid Glass com Efeito Combinado gerado por regras */}
           <aside className="col-span-12 lg:col-span-4 lg:sticky lg:top-6 liquid-glass-coral rounded-card-lg p-7 flex flex-col justify-between gap-6">
             <div className="flex flex-col gap-3">
-              <span className="self-start px-3.5 py-1 rounded-full bg-white/85 text-on-coral-soft font-label text-label-md">
+              <span className="self-start px-3.5 py-1 rounded-full bg-surface-card/85 text-on-coral-soft font-label text-label-md">
                 Efeito combinado (regras)
               </span>
               <h2 className="font-headline text-headline-lg text-on-coral-soft text-balance">
@@ -272,7 +272,7 @@ export function ComparatorPage({
               </ul>
 
               {comparison.combinedSummary.notes.length > 0 && (
-                <div className="pt-2 border-t border-white/60 flex flex-col gap-1">
+                <div className="pt-2 border-t border-outline/60 flex flex-col gap-1">
                   {comparison.combinedSummary.notes.map((note) => (
                     <p key={note} className="text-body-sm text-on-coral-soft/80">
                       {note}
