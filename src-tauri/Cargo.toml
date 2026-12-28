@@ -1,0 +1,19 @@
+[package]
+name = "ac-setup-lab"
+version = "0.1.0"
+description = "AC Setup Lab — estúdio visual para setups de Assetto Corsa"
+authors = ["Gabriel"]
+edition = "2021"
+
+[lib]
+name = "ac_setup_lab_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

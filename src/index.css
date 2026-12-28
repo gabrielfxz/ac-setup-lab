@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #F7FAFC;
+    color: #141414;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .liquid-glass {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.56) 100%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 18px 42px -12px rgba(24, 48, 72, 0.08),
+      0 4px 12px -2px rgba(24, 48, 72, 0.04),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .liquid-glass-pill {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.76) 0%, rgba(248, 251, 253, 0.6) 100%);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 10px 26px -8px rgba(24, 48, 72, 0.08),
+      0 2px 6px -1px rgba(24, 48, 72, 0.03),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .liquid-glass-nested {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 4px 14px -4px rgba(24, 48, 72, 0.04),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .liquid-glass-coral {
+    background: linear-gradient(155deg, rgba(255, 237, 233, 0.78) 0%, rgba(255, 237, 233, 0.56) 100%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 18px 42px -12px rgba(212, 60, 32, 0.1),
+      0 4px 12px -2px rgba(24, 48, 72, 0.04),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  }
+}
+
+/* Range slider limpo com thumb coral fiel ao design Stitch v2 */
+input[type='range'].ac-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 9999px;
+  background: #E2ECF4;
+  outline: none;
+}
+
+input[type='range'].ac-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FF5A3C;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(212, 60, 32, 0.35);
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+
+input[type='range'].ac-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type='range'].ac-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 90, 60, 0.25);
+}
+
+/* Scrollbar sutil no tema claro */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 152, 166, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(88, 98, 110, 0.5);
+}

@@ -1,0 +1,756 @@
+{
+  "groups": {
+    "pneus": {
+      "label": "Pneus",
+      "description": "Pressão e composto de pneus"
+    },
+    "alinhamento": {
+      "label": "Alinhamento",
+      "description": "Camber, convergência (toe) e geometria de direção"
+    },
+    "suspensao": {
+      "label": "Suspensão",
+      "description": "Barras estabilizadoras (ARB), molas e altura"
+    },
+    "amortecedores": {
+      "label": "Amortecedores",
+      "description": "Compressão (bump) e retorno (rebound) lentos e rápidos"
+    },
+    "diferencial": {
+      "label": "Diferencial",
+      "description": "Bloqueio em aceleração, desaceleração e pré-carga"
+    },
+    "freios": {
+      "label": "Freios",
+      "description": "Balanço dianteiro/traseiro e força de frenagem"
+    },
+    "relacao": {
+      "label": "Relação",
+      "description": "Relação final e escalonamento de marchas"
+    },
+    "motor_turbo": {
+      "label": "Motor e Turbo",
+      "description": "Pressão de turbo, limitador de giro e combustível"
+    },
+    "outros": {
+      "label": "Outros",
+      "description": "Parâmetros adicionais do carro"
+    }
+  },
+  "parameters": {
+    "TYRES": {
+      "label": "Composto de pneus",
+      "group": "pneus",
+      "unit": "",
+      "scaleMode": "tyre_index",
+      "axle": "center",
+      "side": "both",
+      "increaseEffect": "Muda para o próximo composto/largura listado no carro (verifique a aderência e largura do composto escolhido).",
+      "decreaseEffect": "Volta para o composto/largura anterior listado no carro.",
+      "interactionNote": "Trocar composto ou largura dianteira altera o equilíbrio geral; reavalie pressões após a mudança."
+    },
+    "PRESSURE_LF": {
+      "label": "Pressão dianteira esquerda",
+      "group": "pneus",
+      "unit": "psi",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "PRESSURE_RF",
+      "increaseEffect": "Deixa a resposta inicial do volante mais direta e reduz a deformação da lateral do pneu; em excesso faz a frente lavar.",
+      "decreaseEffect": "Aumenta a área de contato e a aderência dianteira na entrada, com resposta um pouco mais macia no volante.",
+      "impact": {
+        "increaseTags": ["front_sharper"],
+        "decreaseTags": ["front_grip_up"]
+      }
+    },
+    "PRESSURE_RF": {
+      "label": "Pressão dianteira direita",
+      "group": "pneus",
+      "unit": "psi",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "PRESSURE_LF",
+      "increaseEffect": "Deixa a resposta inicial do volante mais direta e reduz a deformação da lateral do pneu; em excesso faz a frente lavar.",
+      "decreaseEffect": "Aumenta a área de contato e a aderência dianteira na entrada, com resposta um pouco mais macia no volante.",
+      "impact": {
+        "increaseTags": ["front_sharper"],
+        "decreaseTags": ["front_grip_up"]
+      }
+    },
+    "PRESSURE_LR": {
+      "label": "Pressão traseira esquerda",
+      "group": "pneus",
+      "unit": "psi",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "PRESSURE_RR",
+      "increaseEffect": "Reduz a área de contato traseira: solta a traseira, facilita manter giro em motor mais fraco e acelera transições.",
+      "decreaseEffect": "Aumenta a área de contato e a tração (forward bite) traseira; em carro sem potência sobrando pode segurar demais o giro.",
+      "interactionNote": "Subir demais a pressão traseira reduz tração de saída e pode deixar a traseira arisca; baixar demais pode derrubar o giro e o boost.",
+      "impact": {
+        "increaseTags": ["rear_loose", "transition_faster"],
+        "decreaseTags": ["rear_grip_up", "forward_bite_up"]
+      }
+    },
+    "PRESSURE_RR": {
+      "label": "Pressão traseira direita",
+      "group": "pneus",
+      "unit": "psi",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "PRESSURE_LR",
+      "increaseEffect": "Reduz a área de contato traseira: solta a traseira, facilita manter giro em motor mais fraco e acelera transições.",
+      "decreaseEffect": "Aumenta a área de contato e a tração (forward bite) traseira; em carro sem potência sobrando pode segurar demais o giro.",
+      "interactionNote": "Subir demais a pressão traseira reduz tração de saída e pode deixar a traseira arisca; baixar demais pode derrubar o giro e o boost.",
+      "impact": {
+        "increaseTags": ["rear_loose", "transition_faster"],
+        "decreaseTags": ["rear_grip_up", "forward_bite_up"]
+      }
+    },
+    "CAMBER_LF": {
+      "label": "Camber dianteiro esquerdo",
+      "group": "alinhamento",
+      "unit": "°",
+      "scaleMode": "tenths_degree",
+      "decimals": 1,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "CAMBER_RF",
+      "increaseEffect": "Menos negativo (mais perto de 0°): melhora frenagem em linha reta, mas reduz o apoio da roda externa em ângulo alto de esterço.",
+      "decreaseEffect": "Mais negativo: mantém a roda dianteira externa mais plana em ângulo alto de drift, dando mais autoridade e aderência na frente.",
+      "interactionNote": "Em drift, camber dianteiro negativo entre -4° e -8° ajuda o pneu a trabalhar plano com muito esterço e caster.",
+      "impact": {
+        "increaseTags": ["front_grip_down"],
+        "decreaseTags": ["front_grip_up", "front_authority_up"]
+      }
+    },
+    "CAMBER_RF": {
+      "label": "Camber dianteiro direito",
+      "group": "alinhamento",
+      "unit": "°",
+      "scaleMode": "tenths_degree",
+      "decimals": 1,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "CAMBER_LF",
+      "increaseEffect": "Menos negativo (mais perto de 0°): melhora frenagem em linha reta, mas reduz o apoio da roda externa em ângulo alto de esterço.",
+      "decreaseEffect": "Mais negativo: mantém a roda dianteira externa mais plana em ângulo alto de drift, dando mais autoridade e aderência na frente.",
+      "interactionNote": "Em drift, camber dianteiro negativo entre -4° e -8° ajuda o pneu a trabalhar plano com muito esterço e caster.",
+      "impact": {
+        "increaseTags": ["front_grip_down"],
+        "decreaseTags": ["front_grip_up", "front_authority_up"]
+      }
+    },
+    "CAMBER_LR": {
+      "label": "Camber traseiro esquerdo",
+      "group": "alinhamento",
+      "unit": "°",
+      "scaleMode": "tenths_degree",
+      "decimals": 1,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "CAMBER_RR",
+      "increaseEffect": "Mais positivo (ou menos negativo): compensa o agachamento da traseira sob aceleração ou reduz a área de contato lateral, soltando a traseira.",
+      "decreaseEffect": "Mais perto de 0° ou negativo: aumenta a área de contato em apoio lateral e estabiliza a traseira em ângulo.",
+      "interactionNote": "Em carros de drift com muita suspensão macia, leve camber positivo estático vira próximo de 0° quando a traseira agacha acelerando.",
+      "impact": {
+        "increaseTags": ["rear_loose"],
+        "decreaseTags": ["rear_grip_up", "rear_stability_up"]
+      }
+    },
+    "CAMBER_RR": {
+      "label": "Camber traseiro direito",
+      "group": "alinhamento",
+      "unit": "°",
+      "scaleMode": "tenths_degree",
+      "decimals": 1,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "CAMBER_LR",
+      "increaseEffect": "Mais positivo (ou menos negativo): compensa o agachamento da traseira sob aceleração ou reduz a área de contato lateral, soltando a traseira.",
+      "decreaseEffect": "Mais perto de 0° ou negativo: aumenta a área de contato em apoio lateral e estabiliza a traseira em ângulo.",
+      "interactionNote": "Em carros de drift com muita suspensão macia, leve camber positivo estático vira próximo de 0° quando a traseira agacha acelerando.",
+      "impact": {
+        "increaseTags": ["rear_loose"],
+        "decreaseTags": ["rear_grip_up", "rear_stability_up"]
+      }
+    },
+    "TOE_OUT_LF": {
+      "label": "Toe dianteiro esquerdo",
+      "group": "alinhamento",
+      "unit": "un.",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "TOE_OUT_RF",
+      "increaseEffect": "Move o ajuste na direção de mais convergência (toe-in) conforme a geometria do carro: estabiliza em reta e suaviza a entrada.",
+      "decreaseEffect": "Move na direção de mais abertura (toe-out): acelera a entrada de curva e aumenta a resposta inicial em ângulo.",
+      "interactionNote": "No Assetto Corsa o valor numérico de TOE_OUT é um passo geométrico da suspensão do carro; compare sempre o sentido da mudança.",
+      "impact": {
+        "increaseTags": ["front_stability_up"],
+        "decreaseTags": ["front_sharper"]
+      }
+    },
+    "TOE_OUT_RF": {
+      "label": "Toe dianteiro direito",
+      "group": "alinhamento",
+      "unit": "un.",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "TOE_OUT_LF",
+      "increaseEffect": "Move o ajuste na direção de mais convergência (toe-in) conforme a geometria do carro: estabiliza em reta e suaviza a entrada.",
+      "decreaseEffect": "Move na direção de mais abertura (toe-out): acelera a entrada de curva e aumenta a resposta inicial em ângulo.",
+      "interactionNote": "No Assetto Corsa o valor numérico de TOE_OUT é um passo geométrico da suspensão do carro; compare sempre o sentido da mudança.",
+      "impact": {
+        "increaseTags": ["front_stability_up"],
+        "decreaseTags": ["front_sharper"]
+      }
+    },
+    "TOE_OUT_LR": {
+      "label": "Toe traseiro esquerdo",
+      "group": "alinhamento",
+      "unit": "un.",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "TOE_OUT_RR",
+      "increaseEffect": "Aumenta a convergência traseira (mais toe-in): dá mais forward bite (empurra o carro para frente em ângulo) e estabiliza a traseira.",
+      "decreaseEffect": "Reduz convergência / aproxima de toe-out: deixa a traseira mais solta para girar e mais rápida para iniciar o drift.",
+      "interactionNote": "Toe-in traseiro ajuda muito na aceleração em ângulo, mas em excesso pode fazer o carro querer endireitar ou exigir mais potência.",
+      "impact": {
+        "increaseTags": ["forward_bite_up", "rear_stability_up"],
+        "decreaseTags": ["rear_loose", "transition_faster"]
+      }
+    },
+    "TOE_OUT_RR": {
+      "label": "Toe traseiro direito",
+      "group": "alinhamento",
+      "unit": "un.",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "TOE_OUT_LR",
+      "increaseEffect": "Aumenta a convergência traseira (mais toe-in): dá mais forward bite (empurra o carro para frente em ângulo) e estabiliza a traseira.",
+      "decreaseEffect": "Reduz convergência / aproxima de toe-out: deixa a traseira mais solta para girar e mais rápida para iniciar o drift.",
+      "interactionNote": "Toe-in traseiro ajuda muito na aceleração em ângulo, mas em excesso pode fazer o carro querer endireitar ou exigir mais potência.",
+      "impact": {
+        "increaseTags": ["forward_bite_up", "rear_stability_up"],
+        "decreaseTags": ["rear_loose", "transition_faster"]
+      }
+    },
+    "ARB_FRONT": {
+      "label": "Barra estabilizadora dianteira (ARB)",
+      "group": "suspensao",
+      "unit": "N/m",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "both",
+      "increaseEffect": "Deixa a frente mais rígida contra rolagem: resposta inicial mais rápida, porém reduz aderência mecânica dianteira (mais tendência a sair de frente).",
+      "decreaseEffect": "Amacia ou desliga a barra dianteira: aumenta a aderência mecânica na frente, ajuda a entrar sem lavar de frente e deixa a rolagem mais progressiva.",
+      "interactionNote": "Desligar ou amaciar a ARB dianteira é um ajuste clássico em drift para dar autoridade à frente sem perder controle.",
+      "impact": {
+        "increaseTags": ["front_grip_down", "front_sharper"],
+        "decreaseTags": ["front_grip_up", "front_authority_up"]
+      }
+    },
+    "ARB_REAR": {
+      "label": "Barra estabilizadora traseira (ARB)",
+      "group": "suspensao",
+      "unit": "N/m",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "both",
+      "increaseEffect": "Enrijece a traseira contra rolagem: reduz a aderência mecânica traseira, facilitando a traseira soltar e deixando a transição mais rápida.",
+      "decreaseEffect": "Amacia ou desliga a barra traseira: aumenta o grip mecânico e a tração da traseira em aceleração, com transição mais suave.",
+      "interactionNote": "ARB traseira mais dura com ARB dianteira mais macia desloca claramente o equilíbrio para sobresterço.",
+      "impact": {
+        "increaseTags": ["rear_loose", "transition_faster"],
+        "decreaseTags": ["rear_grip_up", "forward_bite_up"]
+      }
+    },
+    "SPRING_RATE_LF": {
+      "label": "Mola dianteira esquerda",
+      "group": "suspensao",
+      "unit": "N/mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "SPRING_RATE_RF",
+      "increaseEffect": "Frente mais firme: menos mergulho na frenagem e reação mais direta, mas menos aderência em piso irregular.",
+      "decreaseEffect": "Frente mais macia: transfere mais peso para a dianteira na entrada, aumentando a aderência e a leitura do pneu dianteiro.",
+      "impact": {
+        "increaseTags": ["front_sharper", "front_grip_down"],
+        "decreaseTags": ["front_grip_up"]
+      }
+    },
+    "SPRING_RATE_RF": {
+      "label": "Mola dianteira direita",
+      "group": "suspensao",
+      "unit": "N/mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "SPRING_RATE_LF",
+      "increaseEffect": "Frente mais firme: menos mergulho na frenagem e reação mais direta, mas menos aderência em piso irregular.",
+      "decreaseEffect": "Frente mais macia: transfere mais peso para a dianteira na entrada, aumentando a aderência e a leitura do pneu dianteiro.",
+      "impact": {
+        "increaseTags": ["front_sharper", "front_grip_down"],
+        "decreaseTags": ["front_grip_up"]
+      }
+    },
+    "SPRING_RATE_LR": {
+      "label": "Mola traseira esquerda",
+      "group": "suspensao",
+      "unit": "N/mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "SPRING_RATE_RR",
+      "increaseEffect": "Traseira mais firme: reduz o agachamento (squat), acelera a resposta na transição e diminui a tração mecânica traseira.",
+      "decreaseEffect": "Traseira mais macia: aumenta o agachamento sob acelerador, gera mais tração (forward bite) e transições mais suaves.",
+      "impact": {
+        "increaseTags": ["rear_loose", "transition_faster"],
+        "decreaseTags": ["rear_grip_up", "forward_bite_up"]
+      }
+    },
+    "SPRING_RATE_RR": {
+      "label": "Mola traseira direita",
+      "group": "suspensao",
+      "unit": "N/mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "SPRING_RATE_LR",
+      "increaseEffect": "Traseira mais firme: reduz o agachamento (squat), acelera a resposta na transição e diminui a tração mecânica traseira.",
+      "decreaseEffect": "Traseira mais macia: aumenta o agachamento sob acelerador, gera mais tração (forward bite) e transições mais suaves.",
+      "impact": {
+        "increaseTags": ["rear_loose", "transition_faster"],
+        "decreaseTags": ["rear_grip_up", "forward_bite_up"]
+      }
+    },
+    "ROD_LENGTH_LF": {
+      "label": "Altura dianteira esquerda",
+      "group": "suspensao",
+      "unit": "mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "ROD_LENGTH_RF",
+      "increaseEffect": "Eleva a altura da frente: aumenta o curso útil da suspensão, mas eleva o centro de gravidade.",
+      "decreaseEffect": "Baixa a frente: abaixa o centro de gravidade e aumenta o rake (mais carga na dianteira), cuidado para não bater no batente."
+    },
+    "ROD_LENGTH_RF": {
+      "label": "Altura dianteira direita",
+      "group": "suspensao",
+      "unit": "mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "ROD_LENGTH_LF",
+      "increaseEffect": "Eleva a altura da frente: aumenta o curso útil da suspensão, mas eleva o centro de gravidade.",
+      "decreaseEffect": "Baixa a frente: abaixa o centro de gravidade e aumenta o rake (mais carga na dianteira), cuidado para não bater no batente."
+    },
+    "ROD_LENGTH_LR": {
+      "label": "Altura traseira esquerda",
+      "group": "suspensao",
+      "unit": "mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "ROD_LENGTH_RR",
+      "increaseEffect": "Eleva a traseira (mais rake): transfere mais peso estático para a frente e ajuda a iniciar o drift.",
+      "decreaseEffect": "Baixa a traseira: deixa a traseira mais plantada e reduz o rake do chassi."
+    },
+    "ROD_LENGTH_RR": {
+      "label": "Altura traseira direita",
+      "group": "suspensao",
+      "unit": "mm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "ROD_LENGTH_LR",
+      "increaseEffect": "Eleva a traseira (mais rake): transfere mais peso estático para a frente e ajuda a iniciar o drift.",
+      "decreaseEffect": "Baixa a traseira: deixa a traseira mais plantada e reduz o rake do chassi."
+    },
+    "DAMP_BUMP_LF": {
+      "label": "Compressão dianteira esquerda (Bump)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "DAMP_BUMP_RF",
+      "increaseEffect": "Mais firme na compressão lenta: controla melhor o mergulho da frente e deixa a entrada mais direta, com menos transferência inicial de grip.",
+      "decreaseEffect": "Mais macio na compressão lenta: permite a frente afundar mais fácil na entrada/frenagem, carregando mais o pneu dianteiro.",
+      "impact": {
+        "increaseTags": ["front_sharper"],
+        "decreaseTags": ["front_grip_up"]
+      }
+    },
+    "DAMP_BUMP_RF": {
+      "label": "Compressão dianteira direita (Bump)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "DAMP_BUMP_LF",
+      "increaseEffect": "Mais firme na compressão lenta: controla melhor o mergulho da frente e deixa a entrada mais direta, com menos transferência inicial de grip.",
+      "decreaseEffect": "Mais macio na compressão lenta: permite a frente afundar mais fácil na entrada/frenagem, carregando mais o pneu dianteiro.",
+      "impact": {
+        "increaseTags": ["front_sharper"],
+        "decreaseTags": ["front_grip_up"]
+      }
+    },
+    "DAMP_BUMP_LR": {
+      "label": "Compressão traseira esquerda (Bump)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "DAMP_BUMP_RR",
+      "increaseEffect": "Segura mais o agachamento da traseira no acelerador: resposta mais imediata na troca de direção e traseira ligeiramente mais solta.",
+      "decreaseEffect": "Permite a traseira agachar mais fácil sob acelerador: melhora a tração inicial (forward bite) na saída.",
+      "impact": {
+        "increaseTags": ["transition_faster"],
+        "decreaseTags": ["forward_bite_up"]
+      }
+    },
+    "DAMP_BUMP_RR": {
+      "label": "Compressão traseira direita (Bump)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "DAMP_BUMP_LR",
+      "increaseEffect": "Segura mais o agachamento da traseira no acelerador: resposta mais imediata na troca de direção e traseira ligeiramente mais solta.",
+      "decreaseEffect": "Permite a traseira agachar mais fácil sob acelerador: melhora a tração inicial (forward bite) na saída.",
+      "impact": {
+        "increaseTags": ["transition_faster"],
+        "decreaseTags": ["forward_bite_up"]
+      }
+    },
+    "DAMP_FAST_BUMP_LF": {
+      "label": "Compressão rápida dianteira esquerda",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "DAMP_FAST_BUMP_RF",
+      "increaseEffect": "Resiste mais a impactos bruscos (zebras e ondulações) na frente; em excesso faz o pneu dianteiro pular.",
+      "decreaseEffect": "Absorve melhor zebras e imperfeições na frente sem tirar o pneu do chão."
+    },
+    "DAMP_FAST_BUMP_RF": {
+      "label": "Compressão rápida dianteira direita",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "DAMP_FAST_BUMP_LF",
+      "increaseEffect": "Resiste mais a impactos bruscos (zebras e ondulações) na frente; em excesso faz o pneu dianteiro pular.",
+      "decreaseEffect": "Absorve melhor zebras e imperfeições na frente sem tirar o pneu do chão."
+    },
+    "DAMP_FAST_BUMP_LR": {
+      "label": "Compressão rápida traseira esquerda",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "DAMP_FAST_BUMP_RR",
+      "increaseEffect": "Deixa a traseira mais firme sobre ondulações e zebras; em excesso pode perder contato em pista ondulada.",
+      "decreaseEffect": "Absorve melhor ondulações na traseira, mantendo o pneu colado no chão."
+    },
+    "DAMP_FAST_BUMP_RR": {
+      "label": "Compressão rápida traseira direita",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "DAMP_FAST_BUMP_LR",
+      "increaseEffect": "Deixa a traseira mais firme sobre ondulações e zebras; em excesso pode perder contato em pista ondulada.",
+      "decreaseEffect": "Absorve melhor ondulações na traseira, mantendo o pneu colado no chão."
+    },
+    "DAMP_REBOUND_LF": {
+      "label": "Retorno dianteiro esquerdo (Rebound)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "DAMP_REBOUND_RF",
+      "increaseEffect": "Retorno mais controlado (lento): segura a frente apoiada durante a transição e reduz o balanço do chassi.",
+      "decreaseEffect": "Retorno mais solto (rápido): libera a frente mais rápido ao tirar o pé do freio e transfere peso mais cedo para trás."
+    },
+    "DAMP_REBOUND_RF": {
+      "label": "Retorno dianteiro direito (Rebound)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "DAMP_REBOUND_LF",
+      "increaseEffect": "Retorno mais controlado (lento): segura a frente apoiada durante a transição e reduz o balanço do chassi.",
+      "decreaseEffect": "Retorno mais solto (rápido): libera a frente mais rápido ao tirar o pé do freio e transfere peso mais cedo para trás."
+    },
+    "DAMP_REBOUND_LR": {
+      "label": "Retorno traseiro esquerdo (Rebound)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "DAMP_REBOUND_RR",
+      "increaseEffect": "Controla melhor o retorno da traseira na troca de direção: reduz efeito chicote/pulo e assenta o carro no ângulo.",
+      "decreaseEffect": "Retorno mais rápido na traseira: solta a transferência de peso mais rápido, mas pode deixar a traseira quicando na transição.",
+      "impact": {
+        "increaseTags": ["rear_stability_up"],
+        "decreaseTags": ["transition_faster"]
+      }
+    },
+    "DAMP_REBOUND_RR": {
+      "label": "Retorno traseiro direito (Rebound)",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "DAMP_REBOUND_LR",
+      "increaseEffect": "Controla melhor o retorno da traseira na troca de direção: reduz efeito chicote/pulo e assenta o carro no ângulo.",
+      "decreaseEffect": "Retorno mais rápido na traseira: solta a transferência de peso mais rápido, mas pode deixar a traseira quicando na transição.",
+      "impact": {
+        "increaseTags": ["rear_stability_up"],
+        "decreaseTags": ["transition_faster"]
+      }
+    },
+    "DAMP_FAST_REBOUND_LF": {
+      "label": "Retorno rápido dianteiro esquerdo",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "left",
+      "pairKey": "DAMP_FAST_REBOUND_RF",
+      "increaseEffect": "Segura a extensão rápida da frente após zebras e transições bruscas, mantendo a frente calma.",
+      "decreaseEffect": "Deixa a roda dianteira retornar mais rápido ao solo após depressões."
+    },
+    "DAMP_FAST_REBOUND_RF": {
+      "label": "Retorno rápido dianteiro direito",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "front",
+      "side": "right",
+      "pairKey": "DAMP_FAST_REBOUND_LF",
+      "increaseEffect": "Segura a extensão rápida da frente após zebras e transições bruscas, mantendo a frente calma.",
+      "decreaseEffect": "Deixa a roda dianteira retornar mais rápido ao solo após depressões."
+    },
+    "DAMP_FAST_REBOUND_LR": {
+      "label": "Retorno rápido traseiro esquerdo",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "left",
+      "pairKey": "DAMP_FAST_REBOUND_RR",
+      "increaseEffect": "Amortece fortemente o retorno brusco da traseira em transições rápidas, evitando rebote e assentando o ângulo.",
+      "decreaseEffect": "Deixa a traseira estender mais livremente em trocas rápidas de direção.",
+      "impact": {
+        "increaseTags": ["rear_stability_up"],
+        "decreaseTags": ["transition_faster"]
+      }
+    },
+    "DAMP_FAST_REBOUND_RR": {
+      "label": "Retorno rápido traseiro direito",
+      "group": "amortecedores",
+      "unit": "cliques",
+      "scaleMode": "clicks",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "right",
+      "pairKey": "DAMP_FAST_REBOUND_LR",
+      "increaseEffect": "Amortece fortemente o retorno brusco da traseira em transições rápidas, evitando rebote e assentando o ângulo.",
+      "decreaseEffect": "Deixa a traseira estender mais livremente em trocas rápidas de direção.",
+      "impact": {
+        "increaseTags": ["rear_stability_up"],
+        "decreaseTags": ["transition_faster"]
+      }
+    },
+    "DIFF_POWER": {
+      "label": "Bloqueio em aceleração (Power)",
+      "group": "diferencial",
+      "unit": "%",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "both",
+      "increaseEffect": "Trava mais as duas rodas traseiras sob acelerador: facilita iniciar e manter as duas girando juntas, com reação mais direta.",
+      "decreaseEffect": "Deixa o diferencial mais progressivo acelerando: suaviza a entrega de tração e reduz o risco de perder a traseira de repente.",
+      "impact": {
+        "increaseTags": ["diff_aggressive"],
+        "decreaseTags": ["diff_progressive"]
+      }
+    },
+    "DIFF_COAST": {
+      "label": "Bloqueio em desaceleração (Coast)",
+      "group": "diferencial",
+      "unit": "%",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "both",
+      "increaseEffect": "Estabiliza mais a traseira ao tirar o pé do acelerador (menos rotação livre na entrada, pode empurrar de frente).",
+      "decreaseEffect": "Libera mais a rotação do carro ao tirar o pé ou frear na entrada da curva, facilitando jogar a traseira.",
+      "impact": {
+        "increaseTags": ["rear_stability_up"],
+        "decreaseTags": ["entry_rotation_up", "diff_progressive"]
+      }
+    },
+    "DIFF_PRELOAD": {
+      "label": "Pré-carga do diferencial (Preload)",
+      "group": "diferencial",
+      "unit": "Nm",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "both",
+      "increaseEffect": "Mantém o diferencial engajado mesmo na transição entre aceleração e desaceleração: reduz folga/tranco na troca de pé.",
+      "decreaseEffect": "Deixa a transição entre acelerar e soltar mais livre e suave antes de o bloqueio atuar.",
+      "impact": {
+        "increaseTags": ["rear_stability_up"],
+        "decreaseTags": ["entry_rotation_up"]
+      }
+    },
+    "FRONT_BIAS": {
+      "label": "Balanço de freio dianteiro (Brake Bias)",
+      "group": "freios",
+      "unit": "%",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "front",
+      "side": "both",
+      "increaseEffect": "Joga mais freio para a frente: permite modular o left-foot brake em drift para segurar velocidade e fechar a linha sem travar atrás.",
+      "decreaseEffect": "Joga mais freio para a traseira: ajuda a soltar a traseira na frenagem, mas pode travar as rodas de trás e rodar.",
+      "impact": {
+        "increaseTags": ["lfb_control_up"],
+        "decreaseTags": ["entry_rotation_up"]
+      }
+    },
+    "BRAKE_POWER_MULT": {
+      "label": "Força de frenagem",
+      "group": "freios",
+      "unit": "%",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "center",
+      "side": "both",
+      "increaseEffect": "Aumenta a pressão máxima de freio para o mesmo curso de pedal: freia mais forte, porém trava as rodas mais fácil.",
+      "decreaseEffect": "Reduz a sensibilidade máxima do freio, dando mais modulação no pedal e no left-foot brake sem travar a frente.",
+      "impact": {
+        "increaseTags": [],
+        "decreaseTags": ["lfb_control_up"]
+      }
+    },
+    "FINAL_RATIO": {
+      "label": "Relação final do diferencial",
+      "group": "relacao",
+      "unit": "",
+      "scaleMode": "ratio_index",
+      "axle": "rear",
+      "side": "both",
+      "increaseEffect": "Relação mais curta (número maior): aumenta torque na roda e mantém o motor cheio nas marchas, com menos velocidade final por marcha.",
+      "decreaseEffect": "Relação mais longa (número menor): alonga as marchas para pistas mais rápidas, exigindo mais torque para manter giro.",
+      "impact": {
+        "increaseTags": ["gearing_shorter"],
+        "decreaseTags": ["gearing_longer"]
+      }
+    },
+    "TURBO": {
+      "label": "Pressão de turbo",
+      "group": "motor_turbo",
+      "unit": "%",
+      "scaleMode": "percent_x10",
+      "decimals": 0,
+      "axle": "center",
+      "side": "both",
+      "increaseEffect": "Mais pressão de turbo: mais potência e velocidade de roda para sustentar ângulo alto e pistas longas.",
+      "decreaseEffect": "Menos pressão de turbo: entrega mais suave e previsível para pistas travadas ou piso com pouca aderência."
+    },
+    "ENGINE_LIMITER": {
+      "label": "Limitador de giro",
+      "group": "motor_turbo",
+      "unit": "%",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "center",
+      "side": "both",
+      "increaseEffect": "Amplia a faixa útil até o corte, dando mais margem para segurar a marcha durante o drift.",
+      "decreaseEffect": "Antecipa o corte de giro, reduzindo estresse térmico e velocidade máxima na marcha."
+    },
+    "FUEL": {
+      "label": "Combustível",
+      "group": "motor_turbo",
+      "unit": "L",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "rear",
+      "side": "both",
+      "increaseEffect": "Mais autonomia na sessão, porém adiciona peso sobre o eixo traseiro.",
+      "decreaseEffect": "Deixa o carro mais leve e ágil nas transições, com menor autonomia."
+    },
+    "MGUK_DELIVERY": {
+      "label": "Mapa de entrega (MGU-K)",
+      "group": "motor_turbo",
+      "unit": "",
+      "scaleMode": "direct",
+      "decimals": 0,
+      "axle": "center",
+      "side": "both",
+      "increaseEffect": "Seleciona o próximo mapa de entrega elétrica/auxiliar quando suportado pelo carro.",
+      "decreaseEffect": "Seleciona o mapa anterior de entrega elétrica/auxiliar."
+    }
+  }
+}
